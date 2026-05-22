@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visão e Foco — Aprovação em concurso público em menos de 1 ano</title>
+<meta name="description" content="Método de preparação para concursos públicos com mentoria de Gabriela Melo. Aprovação com método, foco e acompanhamento humano — sem largar o emprego.">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./kit.css">
+<style>
+  /* keyframe used by Ticker */
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes bounceIn {
+    0%   { transform: scale(0);   opacity: 0; }
+    60%  { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  /* responsive collapse for grids built inline */
+  @media (max-width: 980px) {
+    section#hero > div.container { grid-template-columns: 1fr !important; gap: 32px !important; }
+    section#hero > div.container > *:last-child { display: none; }
+    .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+    .about-timeline { grid-template-columns: repeat(2, 1fr) !important; }
+    .about-blog-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  }
+  @media (max-width: 768px) {
+    .container > div[style*="grid-template-columns: repeat(3, 1fr)"],
+    .container > div[style*="grid-template-columns: repeat(4, 1fr)"] {
+      grid-template-columns: 1fr !important;
+    }
+    .about-timeline { grid-template-columns: 1fr !important; }
+    .about-blog-grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* signup modal */
+  .scrim {
+    position: fixed; inset: 0; background: rgba(15,17,23,.65);
+    z-index: 2000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 200ms ease-out; padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .scrim.open { opacity: 1; pointer-events: auto; }
+  .signup-modal {
+    background: var(--bg-card); border-radius: var(--radius-xl);
+    width: 100%; max-width: 480px; padding: 28px;
+    transform: translateY(16px) scale(.98);
+    transition: transform 300ms cubic-bezier(0,0,.2,1);
+    box-shadow: var(--shadow-xl);
+    color: var(--color-text-body);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .scrim.open .signup-modal { transform: translateY(0) scale(1); }
+  .signup-modal label {
+    display: block; font-family: var(--font-heading);
+    font-weight: 600; font-size: 12px; color: var(--color-text-heading);
+    margin-bottom: 6px; letter-spacing: .02em;
+  }
+  .signup-modal input, .signup-modal select {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--color-border);
+    border-radius: var(--radius-md); font-family: var(--font-body); font-size: 14px;
+    color: var(--color-text-heading); background: var(--color-bg);
+    outline: none; box-sizing: border-box; transition: all 150ms ease-out;
+  }
+  .signup-modal input:focus, .signup-modal select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0,151,243,.18);
+  }
+
+  /* reveal helper */
+  [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease-out, transform 700ms ease-out; }
+  [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+  /* navbar sub-text hide on small screens */
+  @media (max-width: 720px) {
+    nav a[href="#hero"] > span:last-child { display: none !important; }
+    nav > div:nth-child(2) { display: none !important; }
+  }
+
+  /* reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script src="./image-slot.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="./tweaks-panel.jsx"></script>
+<script type="text/babel" src="./primitives.jsx"></script>
+<script type="text/babel" src="./layout.jsx"></script>
+<script type="text/babel" src="./sections.jsx"></script>
+<script type="text/babel" src="./about.jsx"></script>
+<script type="text/babel" src="./team.jsx"></script>
+<script type="text/babel" src="./app.jsx"></script>
+
+</body>
+</html>
